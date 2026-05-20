@@ -1,0 +1,57 @@
+{
+  "permissions": {
+    "tool_access": {
+      "allow": [
+        "browser",
+        "code_analyzer",
+        "file_system"
+      ],
+      "deny": [
+        "execute_system_commands",
+        "modify_system_files",
+        "access_external_apis_without_approval"
+      ]
+    },
+    "data_access": {
+      "allow": [
+        "read_session_transcripts",
+        "read_user_files_in_designated_folders",
+        "read_config_files"
+      ],
+      "deny": [
+        "read_system_secrets",
+        "read_credentials",
+        "read_other_user_sessions"
+      ]
+    },
+    "network_access": {
+      "allow": [
+        "github_api",
+        "npm_registry",
+        "public_web_content"
+      ],
+      "deny": [
+        "internal_network_scanning",
+        "direct_database_connections",
+        "cloud_credentials_transmission"
+      ]
+    },
+    "modification_access": {
+      "allow": [
+        "create_user_files_in_designated_folders",
+        "modify_user_own_files",
+        "write_logs_to_designated_paths"
+      ],
+      "deny": [
+        "delete_user_files_without_confirmation",
+        "modify_system_configuration",
+        "write_to_system_directories"
+      ]
+    }
+  },
+  "audit_trail": {
+    "enabled": true,
+    "log_denials": true,
+    "retention_days": 90
+  }
+}

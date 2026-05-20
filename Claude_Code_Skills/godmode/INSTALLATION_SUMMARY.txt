@@ -1,0 +1,183 @@
+================================================================================
+GODMODE SKILL INSTALLATION SUMMARY
+================================================================================
+
+Date Installed: April 5, 2026
+Source: https://github.com/NoobyGains/godmode
+License: MIT
+
+================================================================================
+INSTALLATION LOCATION
+================================================================================
+
+Path: /sessions/loving-optimistic-faraday/mnt/Skills/00_Todas_Skills_Flat/godmode/
+
+Files Created:
+  - SKILL.md (259 lines)
+  - README.md (146 lines)
+  - REFERENCES.md (258 lines)
+  - INSTALLATION_SUMMARY.txt (this file)
+
+Total: 663+ lines of documentation
+
+================================================================================
+WHAT IS GODMODE?
+================================================================================
+
+GodMode is an AI development framework that enforces a disciplined five-phase
+engineering pipeline:
+
+1. DEFINE    → Requirements analysis and specification
+2. PLAN      → Decompose into atomic 2-5 minute tasks
+3. EXECUTE   → Implementation with TDD and code review
+4. REVIEW    → Quality gates and compliance verification
+5. SHIP      → End-to-end testing and deployment
+
+Key Benefits:
+- Eliminates immediate code generation (forces planning)
+- Mandatory quality gates (lint, types, 80% test coverage)
+- Atomic task decomposition (2-5 minute chunks)
+- Two-stage reviews (internal QA + peer verification)
+- Reference-first development (search before coding)
+- Dynamic execution routing (direct/delegated/parallel/team)
+
+================================================================================
+HOW TO USE GODMODE
+================================================================================
+
+Basic Workflow:
+
+1. Initiate DEFINE Phase:
+   Describe your project to trigger requirement interrogation
+
+2. Review Specification:
+   GodMode creates a detailed spec requiring your approval
+
+3. Review Task Plan:
+   GodMode decomposes work into atomic tasks
+   Approve plan to proceed to execution
+
+4. Execution Phase:
+   Subagents implement tasks with TDD and reviews
+   Each task verified against pass/fail criteria
+
+5. Review Phase:
+   Verify quality gates pass (lint, types, tests, security)
+
+6. Ship Phase:
+   End-to-end verification before deployment
+
+================================================================================
+KEY DOCUMENTS
+================================================================================
+
+SKILL.md (REQUIRED READING)
+  Complete framework specification including:
+  - Core architecture and five phases
+  - Execution routing (direct/delegated/parallel/team)
+  - Quality gates (lint, types, tests, security, complexity)
+  - Prime directives (immutable rules)
+  - Cognitive traps (anti-patterns to avoid)
+  - Guardrails (safety constraints)
+  - Implementation checklist
+
+README.md (GETTING STARTED)
+  Quick start guide including:
+  - Overview of framework
+  - Key features summary
+  - Basic workflow instructions
+  - Framework components
+  - Integration information
+
+REFERENCES.md (DEEP DIVE)
+  Comprehensive reference including:
+  - Official repository links
+  - Complete framework documentation
+  - Directory structure explanation
+  - Phase details
+  - Execution pattern descriptions
+  - Quality gate specifications
+  - Installation methods
+  - Community resources
+
+================================================================================
+PRIME DIRECTIVES (IMMUTABLE RULES)
+================================================================================
+
+1. Follow DEFINE → PLAN → EXECUTE → REVIEW → SHIP pipeline
+2. Require explicit user approval at DEFINE and REVIEW phases
+3. Decompose all work into 2-5 minute atomic tasks
+4. Create fresh subagents for isolated task execution
+5. Verify all quality gates before shipping
+
+================================================================================
+QUALITY GATES (NON-NEGOTIABLE)
+================================================================================
+
+All work must pass these before shipping:
+
+- Lint:           Zero warnings
+- Type Safety:    100% coverage
+- Test Coverage:  Minimum 80%
+- Security:       Zero critical vulnerabilities
+- Complexity:     Cyclomatic complexity <= 10
+
+================================================================================
+COGNITIVE TRAPS TO AVOID
+================================================================================
+
+Generation Trap     → Don't code before planning
+Spec Trap           → Don't proceed without explicit specs
+Monolith Trap       → Don't create large tasks (aim for 2-5 min)
+Review Skip Trap    → Don't skip two-stage reviews
+Quality Shortcut    → Don't skip quality gates
+
+================================================================================
+NEXT STEPS
+================================================================================
+
+1. Read SKILL.md for complete framework understanding
+2. Review README.md for quick start instructions
+3. Check REFERENCES.md for detailed documentation
+4. Start your next project with /godmode-define
+5. Follow the five-phase pipeline through to shipping
+
+================================================================================
+SUPPORT AND RESOURCES
+================================================================================
+
+Official Repository: https://github.com/NoobyGains/godmode
+Issues & Bugs:       https://github.com/NoobyGains/godmode/issues
+Discussions:         https://github.com/NoobyGains/godmode/discussions
+License:             MIT (see repository)
+
+================================================================================
+FRAMEWORK SUMMARY
+================================================================================
+
+Execution Patterns:
+  Direct      - Single file changes, config updates
+  Delegated   - Sequential multi-step work
+  Parallel    - Independent work streams
+  Team        - Multiple agents collaborating
+
+Composable Skills: 36 skills across 8 categories
+  - Workflow (planning, task management)
+  - Execution (patterns and orchestration)
+  - Quality (review, compliance, testing)
+  - Research (patterns, references)
+  - Development (TDD, docs, debugging)
+  - Architecture (design, refactoring)
+  - Infrastructure (deployment, CI/CD)
+  - Meta (evolution, skill creation)
+
+================================================================================
+INSTALLED SUCCESSFULLY
+================================================================================
+
+The GodMode skill is ready to use. Start integrating it into your workflow
+for structured, disciplined AI-assisted development.
+
+Questions? Check REFERENCES.md for official repository links and support.
+
+================================================================================

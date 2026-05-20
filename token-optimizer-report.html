@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Token Optimizer Report — Daniel's Cowork Session</title>
+<style>
+  :root {
+    --bg: #f8f9fa; --surface: #ffffff; --text: #1a1a2e; --text-muted: #6c757d;
+    --primary: #6366f1; --primary-light: #818cf8; --danger: #ef4444; --warning: #f59e0b;
+    --success: #22c55e; --info: #3b82f6; --border: #e5e7eb;
+    --shadow: 0 1px 3px rgba(0,0,0,0.08), 0 1px 2px rgba(0,0,0,0.06);
+    --shadow-lg: 0 10px 15px -3px rgba(0,0,0,0.08), 0 4px 6px -2px rgba(0,0,0,0.04);
+  }
+  [data-theme="dark"] {
+    --bg: #0f172a; --surface: #1e293b; --text: #f1f5f9; --text-muted: #94a3b8;
+    --primary: #818cf8; --primary-light: #a5b4fc; --danger: #f87171; --warning: #fbbf24;
+    --success: #4ade80; --info: #60a5fa; --border: #334155;
+    --shadow: 0 1px 3px rgba(0,0,0,0.3); --shadow-lg: 0 10px 15px -3px rgba(0,0,0,0.4);
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; }
+  .container { max-width: 1200px; margin: 0 auto; padding: 24px; }
+  .header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 32px; }
+  .header h1 { font-size: 28px; font-weight: 700; }
+  .header span { color: var(--text-muted); font-size: 14px; }
+  .theme-toggle { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 8px 12px; cursor: pointer; font-size: 18px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin-bottom: 32px; }
+  .card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 20px; box-shadow: var(--shadow); }
+  .card-header { font-size: 13px; text-transform: uppercase; letter-spacing: 0.5px; color: var(--text-muted); margin-bottom: 8px; }
+  .card-value { font-size: 32px; font-weight: 700; }
+  .card-sub { font-size: 13px; color: var(--text-muted); margin-top: 4px; }
+  .severity-critical { color: var(--danger); }
+  .severity-high { color: var(--warning); }
+  .severity-medium { color: var(--info); }
+  .severity-low { color: var(--success); }
+  .section { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 24px; margin-bottom: 24px; box-shadow: var(--shadow); }
+  .section h2 { font-size: 20px; font-weight: 600; margin-bottom: 16px; }
+  .bar-chart { margin: 16px 0; }
+  .bar-row { display: flex; align-items: center; margin-bottom: 10px; gap: 12px; }
+  .bar-label { min-width: 200px; font-size: 13px; font-weight: 500; }
+  .bar-track { flex: 1; height: 28px; background: var(--bg); border-radius: 6px; overflow: hidden; position: relative; }
+  .bar-fill { height: 100%; border-radius: 6px; display: flex; align-items: center; padding-left: 10px; font-size: 12px; font-weight: 600; color: white; min-width: 40px; transition: width 0.8s ease; }
+  .bar-value { min-width: 80px; text-align: right; font-size: 13px; font-weight: 600; }
+  table { width: 100%; border-collapse: collapse; margin: 12px 0; }
+  th, td { text-align: left; padding: 10px 14px; border-bottom: 1px solid var(--border); font-size: 14px; }
+  th { font-weight: 600; color: var(--text-muted); font-size: 12px; text-transform: uppercase; letter-spacing: 0.5px; }
+  .badge { display: inline-block; padding: 2px 10px; border-radius: 12px; font-size: 12px; font-weight: 600; }
+  .badge-critical { background: #fef2f2; color: var(--danger); }
+  .badge-high { background: #fffbeb; color: #b45309; }
+  .badge-medium { background: #eff6ff; color: var(--info); }
+  .badge-low { background: #f0fdf4; color: #16a34a; }
+  [data-theme="dark"] .badge-critical { background: #450a0a; }
+  [data-theme="dark"] .badge-high { background: #451a03; }
+  [data-theme="dark"] .badge-medium { background: #172554; }
+  [data-theme="dark"] .badge-low { background: #052e16; }
+  .donut-container { display: flex; justify-content: center; align-items: center; gap: 32px; flex-wrap: wrap; }
+  .donut-legend { display: flex; flex-direction: column; gap: 8px; }
+  .legend-item { display: flex; align-items: center; gap: 8px; font-size: 13px; }
+  .legend-dot { width: 12px; height: 12px; border-radius: 50%; }
+  .rec-card { display: flex; gap: 16px; padding: 16px; border: 1px solid var(--border); border-radius: 10px; margin-bottom: 12px; background: var(--bg); }
+  .rec-num { width: 32px; height: 32px; border-radius: 50%; background: var(--primary); color: white; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 14px; flex-shrink: 0; }
+  .rec-content h4 { font-size: 15px; font-weight: 600; margin-bottom: 4px; }
+  .rec-content p { font-size: 13px; color: var(--text-muted); }
+  .rec-impact { font-size: 12px; font-weight: 600; margin-top: 6px; }
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="header">
+    <div>
+      <h1>Token Optimizer Report</h1>
+      <span>Daniel's Cowork Session — April 5, 2026</span>
+    </div>
+    <button class="theme-toggle" onclick="toggleTheme()" title="Toggle dark/light mode" id="themeBtn">&#9790;</button>
+  </div>
+
+  <!-- KPI Cards -->
+  <div class="grid">
+    <div class="card">
+      <div class="card-header">Estimated Overhead per Message</div>
+      <div class="card-value severity-critical">~68K</div>
+      <div class="card-sub">tokens (ghost tokens resent every turn)</div>
+    </div>
+    <div class="card">
+      <div class="card-header">Context Window Usage</div>
+      <div class="card-value severity-high">~34%</div>
+      <div class="card-sub">consumed before any conversation</div>
+    </div>
+    <div class="card">
+      <div class="card-header">Total Skills Registered</div>
+      <div class="card-value">188</div>
+      <div class="card-sub">62 local + 126 remote plugins</div>
+    </div>
+    <div class="card">
+      <div class="card-header">Remote Plugins</div>
+      <div class="card-value">19</div>
+      <div class="card-sub">plugins installed + deferred tools</div>
+    </div>
+    <div class="card">
+      <div class="card-header">Deferred MCP Tools</div>
+      <div class="card-value severity-high">~120</div>
+      <div class="card-sub">tool names in every system prompt</div>
+    </div>
+    <div class="card">
+      <div class="card-header">CLAUDE.md Size</div>
+      <div class="card-value">11.1KB</div>
+      <div class="card-sub">215 lines (~3,000 tokens)</div>
+    </div>
+  </div>
+
+  <!-- Donut Chart - Overhead Breakdown -->
+  <div class="section">
+    <h2>Overhead Breakdown by Category</h2>
+    <div class="donut-container">
+      <canvas id="donutChart" width="260" height="260"></canvas>
+      <div class="donut-legend">
+        <div class="legend-item"><div class="legend-dot" style="background:#ef4444"></div> Skill Descriptions: ~34,000 tokens (50%)</div>
+        <div class="legend-item"><div class="legend-dot" style="background:#f59e0b"></div> System Prompt (Cowork): ~18,000 tokens (26%)</div>
+        <div class="legend-item"><div class="legend-dot" style="background:#3b82f6"></div> Core Tool Definitions: ~8,000 tokens (12%)</div>
+        <div class="legend-item"><div class="legend-dot" style="background:#8b5cf6"></div> Deferred Tool Names: ~6,000 tokens (9%)</div>
+        <div class="legend-item"><div class="legend-dot" style="background:#22c55e"></div> CLAUDE.md: ~3,000 tokens (4%)</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bar Chart - Top Overhead Sources -->
+  <div class="section">
+    <h2>Top Overhead Sources (Tokens per Message)</h2>
+    <div class="bar-chart">
+      <div class="bar-row">
+        <div class="bar-label">188 Skill Descriptions</div>
+        <div class="bar-track"><div class="bar-fill" style="width:100%;background:var(--danger)">34,000</div></div>
+        <div class="bar-value severity-critical">34,000</div>
+      </div>
+      <div class="bar-row">
+        <div class="bar-label">Cowork System Prompt</div>
+        <div class="bar-track"><div class="bar-fill" style="width:53%;background:var(--warning)">18,000</div></div>
+        <div class="bar-value severity-high">18,000</div>
+      </div>
+      <div class="bar-row">
+        <div class="bar-label">10 Core Tool Schemas</div>
+        <div class="bar-track"><div class="bar-fill" style="width:24%;background:var(--info)">8,000</div></div>
+        <div class="bar-value severity-medium">8,000</div>
+      </div>
+      <div class="bar-row">
+        <div class="bar-label">~120 Deferred Tool Names</div>
+        <div class="bar-track"><div class="bar-fill" style="width:18%;background:#8b5cf6">6,000</div></div>
+        <div class="bar-value severity-medium">6,000</div>
+      </div>
+      <div class="bar-row">
+        <div class="bar-label">CLAUDE.md (215 lines)</div>
+        <div class="bar-track"><div class="bar-fill" style="width:9%;background:var(--success)">3,000</div></div>
+        <div class="bar-value severity-low">3,000</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Biggest Skills Table -->
+  <div class="section">
+    <h2>Top 10 Heaviest Local Skills (by SKILL.md size)</h2>
+    <table>
+      <thead><tr><th>Skill</th><th>Size (bytes)</th><th>Est. Tokens</th><th>Impact</th></tr></thead>
+      <tbody>
+        <tr><td>ui-ux-pro-max</td><td>44,776</td><td>~12,000</td><td><span class="badge badge-critical">CRITICAL</span></td></tr>
+        <tr><td>skill-creator</td><td>33,168</td><td>~8,800</td><td><span class="badge badge-critical">CRITICAL</span></td></tr>
+        <tr><td>algorithmic-art</td><td>20,173</td><td>~5,400</td><td><span class="badge badge-high">HIGH</span></td></tr>
+        <tr><td>docx</td><td>20,084</td><td>~5,300</td><td><span class="badge badge-high">HIGH</span></td></tr>
+        <tr><td>review-contract</td><td>16,708</td><td>~4,500</td><td><span class="badge badge-high">HIGH</span></td></tr>
+        <tr><td>legal-response</td><td>16,174</td><td>~4,300</td><td><span class="badge badge-high">HIGH</span></td></tr>
+        <tr><td>doc-coauthoring</td><td>15,815</td><td>~4,200</td><td><span class="badge badge-high">HIGH</span></td></tr>
+        <tr><td>compliance-check</td><td>14,694</td><td>~3,900</td><td><span class="badge badge-medium">MEDIUM</span></td></tr>
+        <tr><td>project-knowledge-base</td><td>13,973</td><td>~3,700</td><td><span class="badge badge-medium">MEDIUM</span></td></tr>
+        <tr><td>orcamento-reader</td><td>13,320</td><td>~3,500</td><td><span class="badge badge-medium">MEDIUM</span></td></tr>
+      </tbody>
+    </table>
+    <p style="font-size:13px;color:var(--text-muted);margin-top:8px;">* Skills are loaded on-demand (only SKILL.md body loads when invoked), but all 188 <strong>descriptions</strong> are in every system prompt.</p>
+  </div>
+
+  <!-- CLAUDE.md Analysis -->
+  <div class="section">
+    <h2>CLAUDE.md Analysis</h2>
+    <table>
+      <thead><tr><th>Section</th><th>Lines</th><th>Status</th></tr></thead>
+      <tbody>
+        <tr><td>Regra Principal: Governanca de Arquivos</td><td>~35</td><td><span class="badge badge-low">OK</span></td></tr>
+        <tr><td>Padroes Visuais por Tipo de Arquivo</td><td>~12</td><td><span class="badge badge-low">OK</span></td></tr>
+        <tr><td>Vibe Design Toolkit</td><td>~25</td><td><span class="badge badge-medium">REVIEW</span></td></tr>
+        <tr><td>Workflow de Engenharia (8 items)</td><td>~55</td><td><span class="badge badge-low">OK</span></td></tr>
+        <tr><td>UI/UX Pro Max (internalizada)</td><td>~70</td><td><span class="badge badge-high">HEAVY</span></td></tr>
+        <tr><td>Licoes Aprendidas</td><td>~5</td><td><span class="badge badge-low">OK</span></td></tr>
+        <tr><td>Contexto do Usuario</td><td>~5</td><td><span class="badge badge-low">OK</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Recommendations -->
+  <div class="section">
+    <h2>Prioritized Recommendations</h2>
+
+    <div class="rec-card">
+      <div class="rec-num">1</div>
+      <div class="rec-content">
+        <h4>Remover skills duplicados entre local e plugins</h4>
+        <p>Voce tem skills locais que sao identicos aos dos plugins instalados: architecture, code-review, debug, deploy-checklist, standup, testing-strategy, documentation, tech-debt, system-design (engineering plugin), e muitos outros. Cada duplicata adiciona ~200 tokens extras de descricao ao system prompt.</p>
+        <div class="rec-impact severity-critical">Impacto: ~5,000-8,000 tokens recuperados | Esforco: BAIXO</div>
+      </div>
+    </div>
+
+    <div class="rec-card">
+      <div class="rec-num">2</div>
+      <div class="rec-content">
+        <h4>Condensar secao UI/UX Pro Max do CLAUDE.md</h4>
+        <p>A secao internalizada do UI/UX Pro Max no CLAUDE.md tem ~70 linhas (~800 tokens). Como o skill ui-ux-pro-max ja esta instalado separadamente, a versao inline e redundante. Manter apenas um trigger reference de 2-3 linhas.</p>
+        <div class="rec-impact severity-high">Impacto: ~600-700 tokens recuperados | Esforco: BAIXO</div>
+      </div>
+    </div>
+
+    <div class="rec-card">
+      <div class="rec-num">3</div>
+      <div class="rec-content">
+        <h4>Revisar plugins instalados — remover os nao utilizados</h4>
+        <p>Voce tem 19 plugins remotos com 126 skills. Cada skill contribui uma descricao ao system prompt. Plugins como Common Room, Apollo, Customer Support, ou Finance podem nao ser usados no dia a dia. Desinstalar plugins nao essenciais reduz overhead significativamente.</p>
+        <div class="rec-impact severity-critical">Impacto: ~10,000-15,000 tokens | Esforco: MEDIO</div>
+      </div>
+    </div>
+
+    <div class="rec-card">
+      <div class="rec-num">4</div>
+      <div class="rec-content">
+        <h4>Consolidar Vibe Design Toolkit no CLAUDE.md</h4>
+        <p>A secao do Vibe Design Toolkit referencia caminhos de sessao anterior (/sessions/tender-clever-dijkstra/...) que provavelmente ja nao existem. Limpar ou atualizar para caminhos validos, ou mover para um skill dedicado.</p>
+        <div class="rec-impact severity-medium">Impacto: ~200 tokens + eliminar erros | Esforco: BAIXO</div>
+      </div>
+    </div>
+
+    <div class="rec-card">
+      <div class="rec-num">5</div>
+      <div class="rec-content">
+        <h4>Usar /compact proativamente em sessoes longas</h4>
+        <p>Com ~68K tokens de overhead, voce tem ~132K tokens para conversa real. Em sessoes com muitas ferramentas (como esta), considere usar /compact quando sentir lag ou quando a sessao estiver longa.</p>
+        <div class="rec-impact severity-medium">Impacto: Melhor performance em sessoes longas | Esforco: ZERO</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Summary -->
+  <div class="section" style="border-left:4px solid var(--primary)">
+    <h2>Resumo Executivo</h2>
+    <p style="font-size:15px;margin-bottom:12px;">Sua configuracao Cowork e <strong>feature-rich</strong> — 188 skills, 19 plugins, 120+ tools MCP. Isso e poderoso, mas consome ~34% do context window antes de qualquer mensagem.</p>
+    <p style="font-size:15px;margin-bottom:12px;"><strong>Quick wins (30 min):</strong> Remover skills locais duplicados e condensar CLAUDE.md → recuperar ~6,000-9,000 tokens (9-13% do overhead).</p>
+    <p style="font-size:15px;"><strong>Medium optimization (1-2h):</strong> Auditar e remover plugins nao utilizados → recuperar ate ~15,000-20,000 tokens adicionais (22-29% do overhead).</p>
+  </div>
+</div>
+
+<script>
+// Theme toggle
+function toggleTheme() {
+  const current = document.documentElement.getAttribute('data-theme');
+  const next = current === 'dark' ? 'light' : 'dark';
+  document.documentElement.setAttribute('data-theme', next);
+  document.getElementById('themeBtn').textContent = next === 'dark' ? '\u2600' : '\u263E';
+}
+
+// Donut chart
+const canvas = document.getElementById('donutChart');
+const ctx = canvas.getContext('2d');
+const data = [
+  { value: 34000, color: '#ef4444', label: 'Skills' },
+  { value: 18000, color: '#f59e0b', label: 'System' },
+  { value: 8000, color: '#3b82f6', label: 'Tools' },
+  { value: 6000, color: '#8b5cf6', label: 'Deferred' },
+  { value: 3000, color: '#22c55e', label: 'CLAUDE.md' }
+];
+const total = data.reduce((s, d) => s + d.value, 0);
+const cx = 130, cy = 130, r = 100, ir = 60;
+let startAngle = -Math.PI / 2;
+data.forEach(d => {
+  const sliceAngle = (d.value / total) * 2 * Math.PI;
+  ctx.beginPath();
+  ctx.arc(cx, cy, r, startAngle, startAngle + sliceAngle);
+  ctx.arc(cx, cy, ir, startAngle + sliceAngle, startAngle, true);
+  ctx.closePath();
+  ctx.fillStyle = d.color;
+  ctx.fill();
+  startAngle += sliceAngle;
+});
+ctx.beginPath();
+ctx.arc(cx, cy, ir - 2, 0, 2 * Math.PI);
+ctx.fillStyle = getComputedStyle(document.documentElement).getPropertyValue('--surface').trim() || '#ffffff';
+ctx.fill();
+ctx.textAlign = 'center';
+ctx.textBaseline = 'middle';
+ctx.font = 'bold 22px -apple-system, sans-serif';
+ctx.fillStyle = getComputedStyle(document.documentElement).getPropertyValue('--text').trim() || '#1a1a2e';
+ctx.fillText('~68K', cx, cy - 8);
+ctx.font = '12px -apple-system, sans-serif';
+ctx.fillStyle = getComputedStyle(document.documentElement).getPropertyValue('--text-muted').trim() || '#6c757d';
+ctx.fillText('tokens/msg', cx, cy + 12);
+</script>
+</body>
+</html>

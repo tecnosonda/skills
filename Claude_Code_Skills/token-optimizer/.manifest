@@ -1,0 +1,47 @@
+Token Optimizer Skill Distribution
+===================================
+
+Source Repository:
+  https://github.com/alexgreensh/token-optimizer
+
+Skill Type: Claude Code Plugin
+License: Apache 2.0
+Version: Latest (from repository, 2025)
+
+Contents:
+- Complete SKILL.md documentation (skill definition)
+- Quick start guide for new users
+- 4 comprehensive reference documents
+- 3 example/template files
+- Implementation guides and checklists
+- Technical architecture documentation
+
+Files: 13
+Size: 124K
+Status: Ready to use
+
+Installation:
+1. Copy token-optimizer/ to ~/.claude/skills/
+2. Load: /skill load token-optimizer
+3. Run: measure.py report
+
+Key Features:
+- 6-agent setup audit (parallel analysis)
+- 7-signal quality scoring
+- Smart Compaction checkpointing
+- Interactive HTML dashboard
+- Tool result archiving
+- Context window recovery (5-25%)
+
+Documentation:
+- README.md (start here)
+- QUICKSTART.md (5 minute guide)
+- SKILL.md (comprehensive overview)
+- INDEX.md (complete file index)
+- references/ (4 detailed guides)
+- examples/ (templates and examples)
+
+First implementation: 30 minutes = 5-10% context recovery
+Full optimization: 4-6 hours = 20-25% context recovery
+
+All files created successfully.

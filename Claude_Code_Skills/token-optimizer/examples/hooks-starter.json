@@ -1,0 +1,65 @@
+{
+  "hooks": {
+    "SessionStart": {
+      "enabled": true,
+      "description": "Initialize token tracking at session start",
+      "actions": [
+        "detect_context_window",
+        "create_backup",
+        "load_previous_snapshots"
+      ]
+    },
+    "PreToolUse": {
+      "enabled": true,
+      "description": "Log tool calls before execution",
+      "track": ["tool_name", "input_size", "estimated_cost"]
+    },
+    "PostToolUse": {
+      "enabled": true,
+      "description": "Archive large tool results automatically",
+      "archive_threshold_bytes": 4096,
+      "compression": "gzip"
+    },
+    "SessionEnd": {
+      "enabled": true,
+      "description": "Capture session metrics at completion",
+      "capture": [
+        "total_tokens_used",
+        "context_fill_percent",
+        "skill_usage_counts",
+        "quality_score"
+      ],
+      "upload_to_daemon": true
+    },
+    "PreCompaction": {
+      "enabled": true,
+      "description": "Smart Compaction - checkpoint before context loss",
+      "actions": [
+        "capture_decision_state",
+        "archive_working_context",
+        "allow_compaction_to_fire"
+      ]
+    },
+    "PostCompaction": {
+      "enabled": true,
+      "description": "Smart Compaction - restore after context loss",
+      "actions": [
+        "restore_decision_state",
+        "restore_working_context",
+        "verify_continuity"
+      ]
+    }
+  },
+  "daemon": {
+    "enabled": false,
+    "description": "Background tracking daemon for fleet monitoring",
+    "port": 3477,
+    "update_interval_seconds": 30,
+    "log_retention_days": 30
+  },
+  "notifications": {
+    "quality_warning_threshold": 60,
+    "context_fill_warning_threshold": 80,
+    "compaction_depth_warning": 3
+  }
+}

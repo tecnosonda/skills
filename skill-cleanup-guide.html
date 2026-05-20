@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Skill Cleanup Guide — Remover Duplicatas</title>
+<style>
+:root{--bg:#f8f9fa;--surface:#fff;--text:#1a1a2e;--muted:#6c757d;--primary:#6366f1;--danger:#ef4444;--warning:#f59e0b;--success:#22c55e;--info:#3b82f6;--border:#e5e7eb;--shadow:0 1px 3px rgba(0,0,0,.08)}
+[data-theme=dark]{--bg:#0f172a;--surface:#1e293b;--text:#f1f5f9;--muted:#94a3b8;--primary:#818cf8;--danger:#f87171;--warning:#fbbf24;--success:#4ade80;--info:#60a5fa;--border:#334155;--shadow:0 1px 3px rgba(0,0,0,.3)}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:var(--bg);color:var(--text);line-height:1.6}
+.container{max-width:1100px;margin:0 auto;padding:24px}
+.header{display:flex;justify-content:space-between;align-items:center;margin-bottom:28px}
+h1{font-size:26px;font-weight:700}
+.subtitle{color:var(--muted);font-size:14px}
+.toggle{background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:8px 12px;cursor:pointer;font-size:18px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-bottom:28px}
+.stat{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:18px;box-shadow:var(--shadow)}
+.stat-label{font-size:12px;text-transform:uppercase;letter-spacing:.5px;color:var(--muted);margin-bottom:4px}
+.stat-value{font-size:28px;font-weight:700}
+.stat-sub{font-size:12px;color:var(--muted);margin-top:2px}
+.section{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:22px;margin-bottom:22px;box-shadow:var(--shadow)}
+.section h2{font-size:18px;font-weight:600;margin-bottom:14px}
+table{width:100%;border-collapse:collapse}
+th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--border);font-size:13px}
+th{font-weight:600;color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.5px}
+.badge{display:inline-block;padding:2px 10px;border-radius:12px;font-size:11px;font-weight:600}
+.badge-remove{background:#fef2f2;color:var(--danger)}
+.badge-keep{background:#f0fdf4;color:#16a34a}
+.badge-plugin{background:#eff6ff;color:var(--info)}
+[data-theme=dark] .badge-remove{background:#450a0a}
+[data-theme=dark] .badge-keep{background:#052e16}
+[data-theme=dark] .badge-plugin{background:#172554}
+.code-block{background:var(--bg);border:1px solid var(--border);border-radius:8px;padding:16px;font-family:'SF Mono',Monaco,Consolas,monospace;font-size:12px;line-height:1.7;overflow-x:auto;white-space:pre;margin:12px 0}
+.copy-btn{background:var(--primary);color:#fff;border:none;border-radius:6px;padding:6px 16px;cursor:pointer;font-size:13px;font-weight:600;margin-top:8px}
+.copy-btn:hover{opacity:.9}
+.highlight{border-left:4px solid var(--primary);padding-left:16px;margin:16px 0}
+.cat-header{background:var(--bg);font-weight:600;color:var(--primary)}
+</style>
+</head>
+<body>
+<div class="container">
+<div class="header">
+  <div><h1>Skill Cleanup Guide</h1><div class="subtitle">Remover duplicatas sem perder funcionalidade</div></div>
+  <button class="toggle" onclick="document.documentElement.setAttribute('data-theme',document.documentElement.getAttribute('data-theme')==='dark'?'light':'dark')" id="t">&#9790;</button>
+</div>
+
+<div class="stats">
+  <div class="stat"><div class="stat-label">Skills para remover</div><div class="stat-value" style="color:var(--danger)">39</div><div class="stat-sub">duplicatas exatas local/plugin</div></div>
+  <div class="stat"><div class="stat-label">Skills para manter</div><div class="stat-value" style="color:var(--success)">23</div><div class="stat-sub">unicos locais sem equivalente</div></div>
+  <div class="stat"><div class="stat-label">Tokens recuperados</div><div class="stat-value" style="color:var(--warning)">~7,800</div><div class="stat-sub">~39 x 200 tokens de descricao</div></div>
+  <div class="stat"><div class="stat-label">Resultado final</div><div class="stat-value">23</div><div class="stat-sub">skills locais + 126 remotos</div></div>
+</div>
+
+<div class="section">
+<h2 style="color:var(--danger)">REMOVER (39 duplicatas) — ja existem em plugins remotos</h2>
+<table>
+<thead><tr><th>Local Skill</th><th>Plugin Remoto Equivalente</th><th>Acao</th></tr></thead>
+<tbody>
+<tr><td colspan="3" class="cat-header">Engineering Plugin (9)</td></tr>
+<tr><td>architecture</td><td>engineering:architecture</td><td><span class="badge badge-remove">REMOVER</span></td></tr>
+<tr><td>code-review</td><td>engineering:code-review</td><td><span class="badge badge-remove">REMOVER</span></td></tr>
+<tr><td>debug</td><td>engineering:debug</td><td><span class="badge badge-remove">REMOVER</span></td></tr>
+<tr><td>deploy-checklist</td><td>engineering:deploy-checklist</td><td><span class="badge badge-remove">REMOVER</span></td></tr>
+<tr><td>documentation</td><td>engineering:documentation</td><td><span class="badge badge-remove">REMOVER</span></td></tr>
+<tr><td>standup</td><td>engineering:standup</td><td><span class="badge badge-remove">REMOVER</span></td></tr>
+<tr><td>system-design</td><td>engineering:system-design</td><td><span class="badge badge-remove">REMOVER</span></td></tr>
+<tr><td>tech-debt</td><td>engineering:tech-debt</td><td><span class="badge badge-remove">REMOVER</span></td></tr>
+<tr><td>testing-strategy</td><td>engineering:testing-strategy</td><td><span class="badge badge-remove">REMOVER</span></td></tr>
+
+<tr><td colspan="3" class="cat-header">Operations Plugin (9)</td></tr>
+<tr><td>capacity-plan</td><td>operations:capacity-plan</td><td><span class="badge badge-remove">REMOVER</span></td></tr>
+<tr><td>change-request</td><td>operations:change-request</td><td><span class="badge badge-remove">REMOVER</span></td></tr>
+<tr><td>compliance-tracking</td><td>operations:compliance-tracking</td><td><span class="badge badge-remove">REMOVER</span></td></tr>
+<tr><td>process-doc</td><td>operations:process-doc</td><td><span class="badge badge-remove">REMOVER</span></td></tr>
+<tr><td>process-optimization</td><td>operations:process-optimization</td><td><span class="badge badge-remove">REMOVER</span></td></tr>
+<tr><td>risk-assessment</td><td>operations:risk-assessment</td><td><span class="badge badge-remove">REMOVER</span></td></tr>
+<tr><td>runbook</td><td>operations:runbook</td><td><span class="badge badge-remove">REMOVER</span></td></tr>
+<tr><td>status-report</td><td>operations:status-report</td><td><span class="badge badge-remove">REMOVER</span></td></tr>
+<tr><td>vendor-review</td><td>operations:vendor-review</td><td><span class="badge badge-remove">REMOVER</span></td></tr>
+
+<tr><td colspan="3" class="cat-header">Legal Plugin (7)</td></tr>
+<tr><td>brief</td><td>legal:brief</td><td><span class="badge badge-remove">REMOVER</span></td></tr>
+<tr><td>compliance-check</td><td>legal:compliance-check</td><td><span class="badge badge-remove">REMOVER</span></td></tr>
+<tr><td>legal-response</td><td>legal:legal-response</td><td><span class="badge badge-remove">REMOVER</span></td></tr>
+<tr><td>legal-risk-assessment</td><td>legal:legal-risk-assessment</td><td><span class="badge badge-remove">REMOVER</span></td></tr>
+<tr><td>meeting-briefing</td><td>legal:meeting-briefing</td><td><span class="badge badge-remove">REMOVER</span></td></tr>
+<tr><td>review-contract</td><td>legal:review-contract</td><td><span class="badge badge-remove">REMOVER</span></td></tr>
+<tr><td>vendor-check</td><td>legal:vendor-check</td><td><span class="badge badge-remove">REMOVER</span></td></tr>
+
+<tr><td colspan="3" class="cat-header">Human Resources Plugin (7)</td></tr>
+<tr><td>interview-prep</td><td>human-resources:interview-prep</td><td><span class="badge badge-remove">REMOVER</span></td></tr>
+<tr><td>onboarding</td><td>human-resources:onboarding</td><td><span class="badge badge-remove">REMOVER</span></td></tr>
+<tr><td>org-planning</td><td>human-resources:org-planning</td><td><span class="badge badge-remove">REMOVER</span></td></tr>
+<tr><td>people-report</td><td>human-resources:people-report</td><td><span class="badge badge-remove">REMOVER</span></td></tr>
+<tr><td>performance-review</td><td>human-resources:performance-review</td><td><span class="badge badge-remove">REMOVER</span></td></tr>
+<tr><td>policy-lookup</td><td>human-resources:policy-lookup</td><td><span class="badge badge-remove">REMOVER</span></td></tr>
+<tr><td>recruiting-pipeline</td><td>human-resources:recruiting-pipeline</td><td><span class="badge badge-remove">REMOVER</span></td></tr>
+
+<tr><td colspan="3" class="cat-header">Enterprise Search Plugin (5)</td></tr>
+<tr><td>digest</td><td>enterprise-search:digest</td><td><span class="badge badge-remove">REMOVER</span></td></tr>
+<tr><td>knowledge-synthesis</td><td>enterprise-search:knowledge-synthesis</td><td><span class="badge badge-remove">REMOVER</span></td></tr>
+<tr><td>search</td><td>enterprise-search:search</td><td><span class="badge badge-remove">REMOVER</span></td></tr>
+<tr><td>search-strategy</td><td>enterprise-search:search-strategy</td><td><span class="badge badge-remove">REMOVER</span></td></tr>
+<tr><td>source-management</td><td>enterprise-search:source-management</td><td><span class="badge badge-remove">REMOVER</span></td></tr>
+
+<tr><td colspan="3" class="cat-header">Outros (2)</td></tr>
+<tr><td>create-cowork-plugin</td><td>cowork-plugin-management:create-cowork-plugin</td><td><span class="badge badge-remove">REMOVER</span></td></tr>
+<tr><td>tgn-component-library</td><td>tgn-component-library:tgn-component-library</td><td><span class="badge badge-remove">REMOVER</span></td></tr>
+</tbody>
+</table>
+</div>
+
+<div class="section">
+<h2 style="color:var(--success)">MANTER (23 unicos) — sem equivalente em plugins</h2>
+<table>
+<thead><tr><th>Skill</th><th>Motivo</th><th>Acao</th></tr></thead>
+<tbody>
+<tr><td>algorithmic-art</td><td>Sem plugin equivalente</td><td><span class="badge badge-keep">MANTER</span></td></tr>
+<tr><td>brand-guidelines</td><td>Anthropic brand — unico local</td><td><span class="badge badge-keep">MANTER</span></td></tr>
+<tr><td>canvas-design</td><td>Sem plugin equivalente</td><td><span class="badge badge-keep">MANTER</span></td></tr>
+<tr><td>create-designsystem</td><td>Vibe Design — customizado</td><td><span class="badge badge-keep">MANTER</span></td></tr>
+<tr><td>doc-coauthoring</td><td>Workflow unico de co-autoria</td><td><span class="badge badge-keep">MANTER</span></td></tr>
+<tr><td>docx</td><td>Core — criacao de Word docs</td><td><span class="badge badge-keep">MANTER</span></td></tr>
+<tr><td>enrich-lead</td><td>Apollo enrichment — unico</td><td><span class="badge badge-keep">MANTER</span></td></tr>
+<tr><td>file-governance</td><td>CRITICO — regra do CLAUDE.md</td><td><span class="badge badge-keep">MANTER</span></td></tr>
+<tr><td>internal-comms</td><td>Templates internos unicos</td><td><span class="badge badge-keep">MANTER</span></td></tr>
+<tr><td>mcp-builder</td><td>Criacao de MCP servers</td><td><span class="badge badge-keep">MANTER</span></td></tr>
+<tr><td>orcamento-reader</td><td>Tecnosonda — customizado</td><td><span class="badge badge-keep">MANTER</span></td></tr>
+<tr><td>pdf</td><td>Core — manipulacao de PDFs</td><td><span class="badge badge-keep">MANTER</span></td></tr>
+<tr><td>pptx</td><td>Core — criacao de PowerPoint</td><td><span class="badge badge-keep">MANTER</span></td></tr>
+<tr><td>project-knowledge-base</td><td>Workflow TGN unico</td><td><span class="badge badge-keep">MANTER</span></td></tr>
+<tr><td>schedule</td><td>Scheduled tasks — unico</td><td><span class="badge badge-keep">MANTER</span></td></tr>
+<tr><td>self-healing-memory</td><td>Auto-correcao — customizado</td><td><span class="badge badge-keep">MANTER</span></td></tr>
+<tr><td>sequence-load</td><td>Apollo sequences — unico</td><td><span class="badge badge-keep">MANTER</span></td></tr>
+<tr><td>skill-creator</td><td>Criacao de skills — unico</td><td><span class="badge badge-keep">MANTER</span></td></tr>
+<tr><td>slack-gif-creator</td><td>Sem plugin equivalente</td><td><span class="badge badge-keep">MANTER</span></td></tr>
+<tr><td>theme-factory</td><td>Temas para artifacts</td><td><span class="badge badge-keep">MANTER</span></td></tr>
+<tr><td>ui-ux-pro-max</td><td>CRITICO — 200+ regras UX</td><td><span class="badge badge-keep">MANTER</span></td></tr>
+<tr><td>web-artifacts-builder</td><td>Artifacts complexos — unico</td><td><span class="badge badge-keep">MANTER</span></td></tr>
+<tr><td>xlsx</td><td>Core — criacao de Excel</td><td><span class="badge badge-keep">MANTER</span></td></tr>
+</tbody>
+</table>
+</div>
+
+<div class="section">
+<h2>Comando de Remocao (copie e cole no Terminal)</h2>
+<p style="font-size:13px;color:var(--muted);margin-bottom:12px">Abra o Terminal no Mac e cole este comando. Ele remove apenas as 39 pastas duplicadas de <code>~/.claude/skills/</code>. Antes de rodar, faz backup automatico.</p>
+<div class="code-block"># Backup primeiro
+cp -r ~/.claude/skills ~/.claude/skills_backup_$(date +%Y%m%d)
+
+# Remover 39 duplicatas (Engineering)
+rm -rf ~/.claude/skills/{architecture,code-review,debug,deploy-checklist,documentation,standup,system-design,tech-debt,testing-strategy}
+
+# Remover duplicatas (Operations)
+rm -rf ~/.claude/skills/{capacity-plan,change-request,compliance-tracking,process-doc,process-optimization,risk-assessment,runbook,status-report,vendor-review}
+
+# Remover duplicatas (Legal)
+rm -rf ~/.claude/skills/{brief,compliance-check,legal-response,legal-risk-assessment,meeting-briefing,review-contract,vendor-check}
+
+# Remover duplicatas (Human Resources)
+rm -rf ~/.claude/skills/{interview-prep,onboarding,org-planning,people-report,performance-review,policy-lookup,recruiting-pipeline}
+
+# Remover duplicatas (Enterprise Search)
+rm -rf ~/.claude/skills/{digest,knowledge-synthesis,search,search-strategy,source-management}
+
+# Remover duplicatas (Outros)
+rm -rf ~/.claude/skills/{create-cowork-plugin,tgn-component-library}
+
+echo "Pronto! 39 duplicatas removidas. 23 skills unicos mantidos."
+echo "Backup salvo em: ~/.claude/skills_backup_$(date +%Y%m%d)"</div>
+<button class="copy-btn" onclick="navigator.clipboard.writeText(document.querySelector('.code-block').textContent);this.textContent='Copiado!';setTimeout(()=>this.textContent='Copiar Comando',2000)">Copiar Comando</button>
+</div>
+
+<div class="section" style="border-left:4px solid var(--primary)">
+<h2>Impacto Estimado</h2>
+<div class="highlight">
+<p><strong>Antes:</strong> 62 skills locais + 126 remotos = 188 descricoes no system prompt (~34,000 tokens)</p>
+<p><strong>Depois:</strong> 23 skills locais + 126 remotos = 149 descricoes no system prompt (~26,200 tokens)</p>
+<p style="margin-top:8px;font-size:18px;font-weight:700;color:var(--success)">Economia: ~7,800 tokens por mensagem (23% de reducao no overhead de skills)</p>
+</div>
+</div>
+</div>
+</body>
+</html>
